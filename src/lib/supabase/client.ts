@@ -5,10 +5,14 @@ let browserClient: ReturnType<typeof createBrowserClient<Database>> | null = nul
 
 export function createClient() {
   if (!browserClient) {
-    browserClient = createBrowserClient<Database>(
-      process.env.NEXT_PUBLIC_SUPABASE_URL!,
-      process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY!
-    );
+    const supabaseUrl =
+      process.env.NEXT_PUBLIC_SUPABASE_URL || "https://placeholder.supabase.co";
+    const supabaseKey =
+      process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY ||
+      process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY ||
+      "placeholder-anon-key";
+
+    browserClient = createBrowserClient<Database>(supabaseUrl, supabaseKey);
   }
   return browserClient;
 }
