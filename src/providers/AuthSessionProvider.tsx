@@ -483,7 +483,7 @@ export function AuthSessionProvider({
             data: {
               first_name: firstName.trim(),
               last_name: lastName.trim(),
-              company_name: companyName.trim() || "AZEE Distribution Afrique",
+              company_name: companyName.trim() || "Mon Entreprise",
               role: "Administrateur",
             },
           },
