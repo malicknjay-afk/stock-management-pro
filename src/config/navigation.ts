@@ -49,7 +49,7 @@ export const SIDEBAR_NAV_SECTIONS: NavSection[] = [
       {
         id: "dashboard",
         labelKey: "dashboard",
-        href: "/",
+        href: "/dashboard",
         icon: "dashboard",
       },
       {

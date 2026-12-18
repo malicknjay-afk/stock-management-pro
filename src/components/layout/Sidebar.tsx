@@ -115,7 +115,7 @@ export function Sidebar({ mobileOpen, onCloseMobile }: SidebarProps) {
 
   const isItemActive = (item: NavItem) => {
     if (item.upcoming) return false;
-    if (item.href === "/") {
+    if (item.href === "/" || item.href === "/dashboard") {
       return pathname === "/" || pathname === "/dashboard";
     }
     if (
@@ -160,7 +160,7 @@ export function Sidebar({ mobileOpen, onCloseMobile }: SidebarProps) {
       {/* Brand Header */}
       <div className="relative z-10 flex h-16 shrink-0 items-center justify-between border-b border-border-subtle px-5 lg:border-b-0">
         <Link
-          href="/"
+          href="/dashboard"
           onClick={handleLeafItemClick}
           className="focus:outline-none"
         >
@@ -269,7 +269,7 @@ export function Sidebar({ mobileOpen, onCloseMobile }: SidebarProps) {
                     </button>
                   ) : (
                     <Link
-                      href={item.href ?? "/"}
+                      href={item.href ?? "/dashboard"}
                       onClick={handleLeafItemClick}
                       className={cn(
                         "group relative flex items-center gap-3 rounded-xl px-3 py-2 text-[13px] font-medium transition-all duration-200 min-h-[44px] lg:min-h-[38px]",

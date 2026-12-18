@@ -44,7 +44,15 @@ export async function middleware(request: NextRequest) {
   const user = data?.claims;
   const pathname = request.nextUrl.pathname;
 
-  if (!user && !pathname.startsWith("/connexion") && !pathname.startsWith("/auth")) {
+  const isPublicRoute =
+    pathname === "/" ||
+    pathname.startsWith("/connexion") ||
+    pathname.startsWith("/auth") ||
+    pathname === "/mentions-legales" ||
+    pathname === "/confidentialite" ||
+    pathname === "/cgu";
+
+  if (!user && !isPublicRoute) {
     const url = request.nextUrl.clone();
     url.pathname = "/connexion";
     return NextResponse.redirect(url);

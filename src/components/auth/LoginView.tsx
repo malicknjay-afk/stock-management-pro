@@ -59,7 +59,7 @@ export function LoginView() {
           setErrorMsg(res.error);
           return;
         }
-        router.push("/");
+        router.push("/dashboard");
         router.refresh();
       } else {
         const res = await signUp({
@@ -78,7 +78,7 @@ export function LoginView() {
           setMode("signin");
           return;
         }
-        router.push("/");
+        router.push("/dashboard");
         router.refresh();
       }
     } finally {

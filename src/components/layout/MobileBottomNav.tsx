@@ -27,7 +27,7 @@ export function MobileBottomNav({
     >
       <div className="mx-auto flex h-16 max-w-md items-center justify-around px-2">
         <Link
-          href="/"
+          href="/dashboard"
           className={cn(
             "flex min-w-[56px] flex-col items-center justify-center gap-1 rounded-xl px-2 py-1.5 text-[10.5px] font-medium transition-colors",
             isHome

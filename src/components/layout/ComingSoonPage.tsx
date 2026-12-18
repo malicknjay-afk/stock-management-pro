@@ -37,7 +37,7 @@ export function ComingSoonPage({ moduleKey }: ComingSoonPageProps) {
           </p>
           <div className="mt-6">
             <Link
-              href="/"
+              href="/dashboard"
               className="inline-flex items-center gap-2 rounded-xl bg-primary px-4 py-2.5 text-xs font-bold text-primary-foreground shadow-glow transition-opacity hover:opacity-90"
             >
               <ArrowLeft className="h-4 w-4" />
