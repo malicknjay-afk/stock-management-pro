@@ -39,9 +39,13 @@ export async function middleware(request: NextRequest) {
     },
   });
 
-  // Refresh the auth token securely via getClaims()
+  // Refresh the auth token securely via getClaims() with getUser() fallback
   const { data } = await supabase.auth.getClaims();
-  const user = data?.claims;
+  let isAuthed = Boolean(data?.claims);
+  if (!isAuthed) {
+    const { data: userData } = await supabase.auth.getUser();
+    isAuthed = Boolean(userData?.user);
+  }
   const pathname = request.nextUrl.pathname;
 
   const isPublicRoute =
@@ -52,7 +56,7 @@ export async function middleware(request: NextRequest) {
     pathname === "/confidentialite" ||
     pathname === "/cgu";
 
-  if (!user && !isPublicRoute) {
+  if (!isAuthed && !isPublicRoute) {
     const url = request.nextUrl.clone();
     url.pathname = "/connexion";
     return NextResponse.redirect(url);

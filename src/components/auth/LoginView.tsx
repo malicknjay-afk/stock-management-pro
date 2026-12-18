@@ -1,7 +1,6 @@
 "use client";
 
 import React, { useState } from "react";
-import { useRouter } from "next/navigation";
 import {
   ArrowRight,
   Building2,
@@ -16,6 +15,7 @@ import {
   Sun,
 } from "lucide-react";
 import { AzeeLogo } from "@/components/layout/AzeeLogo";
+import { isSupabaseConfigured } from "@/lib/supabase/client";
 import { cn } from "@/lib/utils";
 import { useAppPreferences } from "@/providers/AppPreferencesProvider";
 import { useAuthSession } from "@/providers/AuthSessionProvider";
@@ -23,10 +23,10 @@ import { useAuthSession } from "@/providers/AuthSessionProvider";
 type AuthMode = "signin" | "signup";
 
 export function LoginView() {
-  const router = useRouter();
   const { locale, setLocale, theme, toggleTheme, t } = useAppPreferences();
   const am = t.authModule;
   const { wasSignedOut, orgSettings, signIn, signUp } = useAuthSession();
+  const supabaseReady = isSupabaseConfigured();
 
   const [mode, setMode] = useState<AuthMode>("signin");
   const [firstName, setFirstName] = useState("");
@@ -59,8 +59,7 @@ export function LoginView() {
           setErrorMsg(res.error);
           return;
         }
-        router.push("/dashboard");
-        router.refresh();
+        window.location.assign("/dashboard");
       } else {
         const res = await signUp({
           email,
@@ -78,9 +77,12 @@ export function LoginView() {
           setMode("signin");
           return;
         }
-        router.push("/dashboard");
-        router.refresh();
+        window.location.assign("/dashboard");
       }
+    } catch (err) {
+      setErrorMsg(
+        err instanceof Error ? err.message : am.invalidCredentials
+      );
     } finally {
       setSubmitting(false);
     }
@@ -231,6 +233,14 @@ export function LoginView() {
                 Supabase Auth · Postgres RLS · {orgSettings.currency}
               </p>
             </div>
+
+            {!supabaseReady && (
+              <div className="mb-4 rounded-xl border border-warning/35 bg-warning/10 px-3.5 py-2.5 text-xs font-medium text-warning">
+                {locale === "en"
+                  ? "Supabase environment variables are missing in this build (NEXT_PUBLIC_SUPABASE_URL / NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY). Add them in Vercel and run Redeploy."
+                  : "Les variables d'environnement Supabase sont absentes de ce build (NEXT_PUBLIC_SUPABASE_URL / NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY). Ajoute-les dans Vercel puis lance un Redeploy."}
+              </div>
+            )}
 
             {wasSignedOut && !infoMsg && (
               <div className="mb-4 flex items-start gap-2.5 rounded-xl border border-primary/30 bg-primary/10 px-3.5 py-2.5 text-xs font-medium text-primary">

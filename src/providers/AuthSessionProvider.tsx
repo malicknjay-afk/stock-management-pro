@@ -8,7 +8,7 @@ import React, {
   useMemo,
   useState,
 } from "react";
-import { createClient } from "@/lib/supabase/client";
+import { createClient, isSupabaseConfigured } from "@/lib/supabase/client";
 import type { SellerSnapshot } from "@/types/dashboard";
 
 export interface AuthUserProfile {
@@ -411,23 +411,42 @@ export function AuthSessionProvider({
 
   const signIn = useCallback(
     async ({ email, password }: { email: string; password: string }) => {
-      const { data, error } = await supabase.auth.signInWithPassword({
-        email: email.trim(),
-        password,
-      });
-      if (error) {
-        return { error: error.message };
+      if (!isSupabaseConfigured()) {
+        return {
+          error:
+            "Configuration Supabase absente du build (NEXT_PUBLIC_SUPABASE_URL / NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY). Ajoute ces variables dans Vercel puis lance un Redeploy.",
+        };
       }
-      if (data.user) {
-        await supabase
-          .from("profiles")
-          .update({ last_login_at: new Date().toISOString() })
-          .eq("id", data.user.id);
-        setIsAuthenticated(true);
-        setWasSignedOut(false);
-        await loadWorkspaceForUser(data.user.id, data.user.email);
+      try {
+        const { data, error } = await supabase.auth.signInWithPassword({
+          email: email.trim(),
+          password,
+        });
+        if (error) {
+          return { error: error.message };
+        }
+        if (data.user) {
+          try {
+            await supabase
+              .from("profiles")
+              .update({ last_login_at: new Date().toISOString() })
+              .eq("id", data.user.id);
+            setIsAuthenticated(true);
+            setWasSignedOut(false);
+            await loadWorkspaceForUser(data.user.id, data.user.email);
+          } catch (workspaceErr) {
+            console.error("Workspace load after signIn:", workspaceErr);
+          }
+        }
+        return {};
+      } catch (err) {
+        return {
+          error:
+            err instanceof Error
+              ? err.message
+              : "Impossible de joindre le serveur d'authentification Supabase.",
+        };
       }
-      return {};
     },
     [loadWorkspaceForUser, supabase]
   );
@@ -446,32 +465,47 @@ export function AuthSessionProvider({
       lastName: string;
       companyName: string;
     }) => {
-      const { data, error } = await supabase.auth.signUp({
-        email: email.trim(),
-        password,
-        options: {
-          emailRedirectTo:
-            typeof window !== "undefined"
-              ? `${window.location.origin}/auth/callback`
-              : undefined,
-          data: {
-            first_name: firstName.trim(),
-            last_name: lastName.trim(),
-            company_name: companyName.trim() || "AZEE Distribution Afrique",
-            role: "Administrateur",
+      if (!isSupabaseConfigured()) {
+        return {
+          error:
+            "Configuration Supabase absente du build (NEXT_PUBLIC_SUPABASE_URL / NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY). Ajoute ces variables dans Vercel puis lance un Redeploy.",
+        };
+      }
+      try {
+        const { data, error } = await supabase.auth.signUp({
+          email: email.trim(),
+          password,
+          options: {
+            emailRedirectTo:
+              typeof window !== "undefined"
+                ? `${window.location.origin}/auth/callback`
+                : undefined,
+            data: {
+              first_name: firstName.trim(),
+              last_name: lastName.trim(),
+              company_name: companyName.trim() || "AZEE Distribution Afrique",
+              role: "Administrateur",
+            },
           },
-        },
-      });
-      if (error) {
-        return { error: error.message };
+        });
+        if (error) {
+          return { error: error.message };
+        }
+        if (data.session && data.user) {
+          setIsAuthenticated(true);
+          setWasSignedOut(false);
+          await loadWorkspaceForUser(data.user.id, data.user.email);
+          return {};
+        }
+        return { needsEmailConfirmation: true };
+      } catch (err) {
+        return {
+          error:
+            err instanceof Error
+              ? err.message
+              : "Impossible de joindre le serveur d'authentification Supabase.",
+        };
       }
-      if (data.session && data.user) {
-        setIsAuthenticated(true);
-        setWasSignedOut(false);
-        await loadWorkspaceForUser(data.user.id, data.user.email);
-        return {};
-      }
-      return { needsEmailConfirmation: true };
     },
     [loadWorkspaceForUser, supabase]
   );
