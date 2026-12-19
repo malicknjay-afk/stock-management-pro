@@ -35,14 +35,14 @@ export function LandingHeader({ onHomePage = true }: LandingHeaderProps) {
       label: lh.features,
     },
     {
-      id: "solutions",
-      href: onHomePage ? "#solutions" : "/#solutions",
-      label: lh.solutions,
+      id: "en-action",
+      href: onHomePage ? "#en-action" : "/#en-action",
+      label: lh.showcase,
     },
     {
-      id: "tarifs",
-      href: onHomePage ? "#tarifs" : "/#tarifs",
-      label: lh.pricing,
+      id: "benefices",
+      href: onHomePage ? "#benefices" : "/#benefices",
+      label: lh.benefits,
     },
     {
       id: "contact",
@@ -55,7 +55,7 @@ export function LandingHeader({ onHomePage = true }: LandingHeaderProps) {
     if (!onHomePage) return;
 
     const handleScroll = () => {
-      const ids = ["fonctionnalites", "solutions", "tarifs", "contact"];
+      const ids = ["fonctionnalites", "en-action", "benefices", "contact"];
       let current = "";
       for (const id of ids) {
         const section = document.getElementById(id);

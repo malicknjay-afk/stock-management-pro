@@ -4,7 +4,7 @@ import { LegalDocumentView } from "@/components/landing/LegalDocumentView";
 export const metadata: Metadata = {
   title: "Conditions générales — AZEE Management",
   description:
-    "Conditions générales d'utilisation de la plateforme SaaS AZEE Management.",
+    "Conditions générales d'utilisation d'AZEE Management.",
 };
 
 export default function TermsPage() {

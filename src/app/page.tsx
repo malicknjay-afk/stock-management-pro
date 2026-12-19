@@ -8,12 +8,12 @@ export const metadata: Metadata = {
   title:
     "AZEE Management — Gestion des stocks, entrepôts, commandes & facturation",
   description:
-    "AZEE Management centralise la gestion de vos stocks, entrepôts, achats, mouvements logistiques, inventaires, commandes et facturation dans une plateforme SaaS unique.",
+    "AZEE Management centralise la gestion de vos stocks, entrepôts, achats, mouvements logistiques, inventaires, commandes et facturation dans une solution unique.",
   openGraph: {
     title:
-      "AZEE Management — Pilotez vos stocks. Maîtrisez vos opérations. Accélérez votre croissance.",
+      "AZEE Management — Votre stock. Vos opérations. Votre maîtrise.",
     description:
-      "Plateforme SaaS unifiée de gestion multi-entrepôts, stocks, achats, logistique et facturation professionnelle.",
+      "Solution unifiée de gestion multi-entrepôts, stocks, achats, logistique et facturation professionnelle.",
     type: "website",
     locale: "fr_FR",
     alternateLocale: "en_US",

@@ -3,7 +3,7 @@ import { LegalDocumentView } from "@/components/landing/LegalDocumentView";
 
 export const metadata: Metadata = {
   title: "Mentions légales — AZEE Management",
-  description: "Mentions légales de la plateforme SaaS AZEE Management.",
+  description: "Mentions légales d'AZEE Management.",
 };
 
 export default function LegalNoticePage() {

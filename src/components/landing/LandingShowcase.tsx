@@ -2,14 +2,28 @@
 
 import React, { useEffect, useState } from "react";
 import Image from "next/image";
-import { Check, Maximize2, X } from "lucide-react";
+import {
+  ArrowLeftRight,
+  Boxes,
+  LayoutDashboard,
+  Maximize2,
+  Warehouse,
+  X,
+} from "lucide-react";
 import { LandingReveal } from "@/components/landing/LandingReveal";
 import { cn } from "@/lib/utils";
 import { useAppPreferences } from "@/providers/AppPreferencesProvider";
 
+type ShowcaseTab =
+  | "dashboard"
+  | "stocks"
+  | "warehouses"
+  | "movementsInvoicing";
+
 export function LandingShowcase() {
   const { theme, t } = useAppPreferences();
   const sc = t.landing.showcase;
+  const [activeTab, setActiveTab] = useState<ShowcaseTab>("dashboard");
   const [zoomedItem, setZoomedItem] = useState<{
     src: string;
     alt: string;
@@ -25,139 +39,213 @@ export function LandingShowcase() {
     return () => window.removeEventListener("keydown", onKey);
   }, [zoomedItem]);
 
-  const items = [
+  const dashboardSrc =
+    theme === "light"
+      ? "/images/landing/dashboard-light.png"
+      : "/images/landing/dashboard-dark.png";
+
+  const tabs: { id: ShowcaseTab; label: string; icon: React.ReactNode }[] = [
     {
-      key: "dashboard",
-      src:
-        theme === "light"
-          ? "/images/landing/dashboard-light.png"
-          : "/images/landing/dashboard-dark.png",
-      data: sc.items.dashboard,
+      id: "dashboard",
+      label: sc.tabs.dashboard.tabLabel,
+      icon: <LayoutDashboard className="h-4 w-4" />,
     },
     {
-      key: "stocks",
-      src: "/images/landing/stocks.png",
-      data: sc.items.stocks,
+      id: "stocks",
+      label: sc.tabs.stocks.tabLabel,
+      icon: <Boxes className="h-4 w-4" />,
     },
     {
-      key: "warehouses",
-      src: "/images/landing/warehouses.png",
-      data: sc.items.warehouses,
+      id: "warehouses",
+      label: sc.tabs.warehouses.tabLabel,
+      icon: <Warehouse className="h-4 w-4" />,
     },
     {
-      key: "movements",
-      src: "/images/landing/movements.png",
-      data: sc.items.movements,
-    },
-    {
-      key: "inventories",
-      src: "/images/landing/inventories.png",
-      data: sc.items.inventories,
-    },
-    {
-      key: "invoicing",
-      src: "/images/landing/invoices.png",
-      data: sc.items.invoicing,
+      id: "movementsInvoicing",
+      label: sc.tabs.movementsInvoicing.tabLabel,
+      icon: <ArrowLeftRight className="h-4 w-4" />,
     },
   ];
 
+  const activeMeta =
+    activeTab === "dashboard"
+      ? sc.tabs.dashboard
+      : activeTab === "stocks"
+        ? sc.tabs.stocks
+        : activeTab === "warehouses"
+          ? sc.tabs.warehouses
+          : sc.tabs.movementsInvoicing;
+
   return (
     <section
-      id="azee-en-action"
-      className="scroll-mt-20 border-t border-border-subtle bg-surface-sunken/40 py-16 sm:py-24"
+      id="en-action"
+      className="scroll-mt-20 border-t border-border-subtle bg-surface-sunken/40 py-14 sm:py-20"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <LandingReveal>
-          <div className="mx-auto max-w-2xl text-center">
-            <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-primary">
-              {sc.kicker}
-            </p>
-            <h2 className="mt-2.5 text-2xl font-bold tracking-tight text-foreground sm:text-4xl">
-              {sc.title}
-            </h2>
-            <p className="mt-3 text-sm leading-relaxed text-muted-foreground sm:text-base">
-              {sc.subtitle}
-            </p>
+          <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+            <div className="max-w-xl">
+              <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-primary">
+                {sc.kicker}
+              </p>
+              <h2 className="mt-2 text-2xl font-bold tracking-tight text-foreground sm:text-3xl">
+                {sc.title}
+              </h2>
+              <p className="mt-2.5 text-sm leading-relaxed text-muted-foreground sm:text-base">
+                {sc.subtitle}
+              </p>
+            </div>
+
+            <div
+              role="tablist"
+              aria-label={sc.kicker}
+              className="flex flex-wrap gap-2"
+            >
+              {tabs.map((tab) => {
+                const selected = activeTab === tab.id;
+                return (
+                  <button
+                    key={tab.id}
+                    type="button"
+                    role="tab"
+                    aria-selected={selected}
+                    onClick={() => setActiveTab(tab.id)}
+                    className={cn(
+                      "inline-flex min-h-[40px] items-center gap-2 rounded-xl border px-3.5 py-2 text-xs font-semibold transition-colors sm:text-[13px]",
+                      selected
+                        ? "border-primary/40 bg-primary/15 text-primary"
+                        : "border-border bg-surface text-muted-foreground hover:bg-surface-raised hover:text-foreground"
+                    )}
+                  >
+                    {tab.icon}
+                    <span>{tab.label}</span>
+                  </button>
+                );
+              })}
+            </div>
           </div>
         </LandingReveal>
 
-        <div className="mt-14 space-y-16 lg:space-y-24">
-          {items.map((item, idx) => {
-            const reverse = idx % 2 === 1;
-            return (
-              <LandingReveal key={item.key}>
-                <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-12">
-                  {/* Editorial Copy */}
-                  <div
-                    className={cn(
-                      "lg:col-span-5",
-                      reverse ? "lg:order-2" : "lg:order-1"
-                    )}
-                  >
-                    <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-primary">
-                      {item.data.kicker}
-                    </p>
-                    <h3 className="mt-2 text-xl font-bold tracking-tight text-foreground sm:text-2xl">
-                      {item.data.title}
-                    </h3>
-                    <p className="mt-3 text-sm leading-relaxed text-muted-foreground sm:text-[15px]">
-                      {item.data.description}
-                    </p>
+        <LandingReveal className="mt-8">
+          <div className="azee-card overflow-hidden border-border-strong p-3 sm:p-4">
+            <div className="mb-3 flex flex-col gap-1 px-1 sm:flex-row sm:items-center sm:justify-between">
+              <div>
+                <h3 className="text-base font-semibold text-foreground">
+                  {activeMeta.title}
+                </h3>
+                <p className="text-xs text-muted-foreground sm:text-[13px]">
+                  {activeMeta.caption}
+                </p>
+              </div>
+            </div>
 
-                    <ul className="mt-5 space-y-2.5">
-                      {item.data.highlights.map((point) => (
-                        <li
-                          key={point}
-                          className="flex items-start gap-2.5 text-[13px] text-foreground/90"
-                        >
-                          <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full border border-primary/30 bg-primary/15 text-primary">
-                            <Check className="h-3 w-3 stroke-[2.5]" />
-                          </span>
-                          <span>{point}</span>
-                        </li>
-                      ))}
-                    </ul>
+            {activeTab === "movementsInvoicing" ? (
+              <div className="grid grid-cols-1 gap-3 lg:grid-cols-2">
+                <div className="group relative overflow-hidden rounded-xl border border-border bg-surface-sunken">
+                  <div className="flex items-center justify-between border-b border-border-subtle bg-surface px-3 py-2">
+                    <span className="text-xs font-semibold text-foreground">
+                      {sc.tabs.movementsInvoicing.movementsLabel}
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() =>
+                        setZoomedItem({
+                          src: "/images/landing/movements.png",
+                          alt: sc.tabs.movementsInvoicing.movementsAlt,
+                          title: sc.tabs.movementsInvoicing.movementsLabel,
+                        })
+                      }
+                      aria-label={`${sc.zoomHint} — ${sc.tabs.movementsInvoicing.movementsLabel}`}
+                      className="inline-flex items-center gap-1 rounded-lg border border-border bg-surface-raised px-2 py-1 text-[11px] font-medium text-foreground transition-colors hover:border-border-strong"
+                    >
+                      <Maximize2 className="h-3 w-3 text-primary" />
+                      <span>{sc.zoomHint}</span>
+                    </button>
                   </div>
-
-                  {/* Real Product Screenshot */}
-                  <div
-                    className={cn(
-                      "lg:col-span-7",
-                      reverse ? "lg:order-1" : "lg:order-2"
-                    )}
-                  >
-                    <div className="azee-card group relative overflow-hidden border-border-strong p-2">
-                      <div className="relative overflow-hidden rounded-xl border border-border bg-surface-sunken">
-                        <Image
-                          src={item.src}
-                          alt={item.data.imageAlt}
-                          width={1440}
-                          height={920}
-                          className="h-auto w-full object-cover object-top transition-transform duration-300 group-hover:scale-[1.01] motion-reduce:transform-none"
-                        />
-                        <button
-                          type="button"
-                          onClick={() =>
-                            setZoomedItem({
-                              src: item.src,
-                              alt: item.data.imageAlt,
-                              title: item.data.title,
-                            })
-                          }
-                          aria-label={`${sc.zoomHint} — ${item.data.title}`}
-                          className="absolute bottom-3 right-3 inline-flex items-center gap-1.5 rounded-xl border border-border-strong bg-surface/90 px-3 py-1.5 text-xs font-medium text-foreground shadow-card backdrop-blur-md transition-colors hover:bg-surface-raised"
-                        >
-                          <Maximize2 className="h-3.5 w-3.5 text-primary" />
-                          <span className="hidden sm:inline">{sc.zoomHint}</span>
-                        </button>
-                      </div>
-                    </div>
-                  </div>
+                  <Image
+                    src="/images/landing/movements.png"
+                    alt={sc.tabs.movementsInvoicing.movementsAlt}
+                    width={1440}
+                    height={920}
+                    className="h-auto w-full object-cover object-top"
+                  />
                 </div>
-              </LandingReveal>
-            );
-          })}
-        </div>
+
+                <div className="group relative overflow-hidden rounded-xl border border-border bg-surface-sunken">
+                  <div className="flex items-center justify-between border-b border-border-subtle bg-surface px-3 py-2">
+                    <span className="text-xs font-semibold text-foreground">
+                      {sc.tabs.movementsInvoicing.invoicesLabel}
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() =>
+                        setZoomedItem({
+                          src: "/images/landing/invoices.png",
+                          alt: sc.tabs.movementsInvoicing.invoicesAlt,
+                          title: sc.tabs.movementsInvoicing.invoicesLabel,
+                        })
+                      }
+                      aria-label={`${sc.zoomHint} — ${sc.tabs.movementsInvoicing.invoicesLabel}`}
+                      className="inline-flex items-center gap-1 rounded-lg border border-border bg-surface-raised px-2 py-1 text-[11px] font-medium text-foreground transition-colors hover:border-border-strong"
+                    >
+                      <Maximize2 className="h-3 w-3 text-primary" />
+                      <span>{sc.zoomHint}</span>
+                    </button>
+                  </div>
+                  <Image
+                    src="/images/landing/invoices.png"
+                    alt={sc.tabs.movementsInvoicing.invoicesAlt}
+                    width={1440}
+                    height={920}
+                    className="h-auto w-full object-cover object-top"
+                  />
+                </div>
+              </div>
+            ) : (
+              (() => {
+                const currentImage =
+                  activeTab === "dashboard"
+                    ? {
+                        src: dashboardSrc,
+                        alt: sc.tabs.dashboard.imageAlt,
+                        title: sc.tabs.dashboard.title,
+                      }
+                    : activeTab === "stocks"
+                      ? {
+                          src: "/images/landing/stocks.png",
+                          alt: sc.tabs.stocks.imageAlt,
+                          title: sc.tabs.stocks.title,
+                        }
+                      : {
+                          src: "/images/landing/warehouses.png",
+                          alt: sc.tabs.warehouses.imageAlt,
+                          title: sc.tabs.warehouses.title,
+                        };
+
+                return (
+                  <div className="group relative overflow-hidden rounded-xl border border-border bg-surface-sunken">
+                    <Image
+                      src={currentImage.src}
+                      alt={currentImage.alt}
+                      width={1440}
+                      height={920}
+                      className="h-auto w-full object-cover object-top"
+                    />
+                    <button
+                      type="button"
+                      onClick={() => setZoomedItem(currentImage)}
+                      aria-label={`${sc.zoomHint} — ${currentImage.title}`}
+                      className="absolute bottom-3 right-3 inline-flex items-center gap-1.5 rounded-xl border border-border-strong bg-surface/90 px-3 py-1.5 text-xs font-medium text-foreground shadow-card backdrop-blur-md transition-colors hover:bg-surface-raised"
+                    >
+                      <Maximize2 className="h-3.5 w-3.5 text-primary" />
+                      <span className="hidden sm:inline">{sc.zoomHint}</span>
+                    </button>
+                  </div>
+                );
+              })()
+            )}
+          </div>
+        </LandingReveal>
       </div>
 
       {/* Lightbox preview modal */}

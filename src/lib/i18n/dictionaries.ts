@@ -1653,8 +1653,8 @@ export const DICTIONARIES = {
     landing: {
       header: {
         features: "Fonctionnalités",
-        solutions: "Solutions",
-        pricing: "Tarifs",
+        showcase: "En action",
+        benefits: "Bénéfices",
         contact: "Contact",
         signIn: "Connexion",
         getStarted: "Commencer",
@@ -1663,334 +1663,143 @@ export const DICTIONARIES = {
         closeMenu: "Fermer le menu",
       },
       hero: {
-        kicker: "PLATEFORME SAAS · GESTION DE STOCKS & FACTURATION",
-        title: "Pilotez vos stocks. Maîtrisez vos opérations. Accélérez votre croissance.",
+        title: "Votre stock. Vos opérations. Votre maîtrise.",
         subtitle:
-          "AZEE Management centralise la gestion de vos stocks, entrepôts, achats, commandes et facturation dans une plateforme unique.",
+          "Centralisez vos activités, maîtrisez vos stocks et pilotez votre entreprise avec plus de visibilité.",
         primaryCta: "Découvrir AZEE",
         secondaryCta: "Se connecter",
         dashboardCta: "Accéder au tableau de bord",
-        badges: {
-          multiWarehouse: "Multi-entrepôts & zones",
-          cump: "Valorisation CUMP (OHADA)",
-          pdfWhatsapp: "Factures PDF & partage WhatsApp",
-          bilingual: "FR / EN · Modes Clair & Sombre",
-        },
-        previewCaption: "Vue temps réel du tableau de bord AZEE Management",
+        previewAlt: "Capture réelle du tableau de bord AZEE Management",
         darkLabel: "Sombre",
         lightLabel: "Clair",
       },
       features: {
-        kicker: "MODULES OPÉRATIONNELS",
-        title: "Une suite unifiée pour toute votre chaîne logistique et commerciale",
+        kicker: "FONCTIONNALITÉS",
+        title: "L'essentiel de vos opérations, dans un seul outil.",
         subtitle:
-          "Chaque module est conçu pour éliminer les ruptures, fiabiliser vos inventaires et accélérer vos encaissements.",
-        soonBadge: "Bientôt",
+          "Sept modules intégrés pour gérer vos flux physiques et commerciaux au quotidien.",
         items: {
           stocks: {
             title: "Stocks & Produits",
             description:
-              "Catalogue articles, catégories, seuils d'alerte, traçabilité des lots avec péremption et import en masse depuis Excel.",
-            tag: "Catalogue & Lots",
+              "Gérez votre catalogue, vos seuils d'alerte, vos lots et vos imports Excel.",
           },
           procurement: {
             title: "Achats & Réceptions",
             description:
-              "Commandes fournisseurs (ACH-), bons de livraison (BL-) et contrôle qualité avant mise en stock disponible.",
-            tag: "ACH- & BL-",
+              "Suivez vos commandes fournisseurs, réceptions et contrôles qualité.",
           },
           warehouses: {
             title: "Entrepôts & Zones",
             description:
-              "Pilotage multi-dépôts, capacité d'occupation, statuts opérationnels et zones de stockage, réception, quarantaine ou transit.",
-            tag: "Multi-sites",
+              "Pilotez la capacité et les zones de stockage de chaque dépôt.",
           },
           movements: {
             title: "Mouvements & Transferts",
             description:
-              "Journal immuable des entrées (ENT-), sorties (SOR-), transferts inter-entrepôts (TRF-) et ajustements (AJU-).",
-            tag: "Registre immuable",
+              "Enregistrez entrées, sorties, transferts et ajustements dans un journal traçable.",
           },
           inventories: {
             title: "Inventaires & Comptage",
             description:
-              "Campagnes d'inventaires physiques (INV-), saisie des quantités comptées, calcul automatique des écarts et clôture.",
-            tag: "Comptage & Écarts",
+              "Organisez vos comptages physiques et identifiez immédiatement les écarts.",
           },
           orders: {
             title: "Commandes",
             description:
-              "Commandes clients (CMD-), suivi des livraisons (LIV-), tournées, livreurs, encaissements COD et gestion des retours (RET-).",
-            tag: "CMD- & Expéditions",
+              "Préparez vos commandes clients et suivez les expéditions jusqu'à la livraison.",
           },
           invoicing: {
             title: "Facturation",
             description:
-              "Factures commerciales en FCFA (FAC-), paiements partiels ou Mobile Money (PAY-), génération PDF et partage WhatsApp.",
-            tag: "FAC- & PDF",
-          },
-          analytics: {
-            title: "Analytique",
-            description:
-              "Tableaux analytiques avancés, prévisions de réapprovisionnement et indicateurs de rotation multi-périodes.",
-            tag: "Feuille de route",
+              "Émettez vos factures PDF à votre en-tête et suivez vos encaissements.",
           },
         },
       },
       showcase: {
-        kicker: "AZEE EN ACTION",
-        title: "Des interfaces pensées pour la vitesse d'exécution sur le terrain",
+        kicker: "LE LOGICIEL EN ACTION",
+        title: "Une interface claire, conçue pour décider vite.",
         subtitle:
-          "Chaque écran suit le même langage visuel clair et contrasté, optimisé pour la prise de décision immédiate sur ordinateur comme sur mobile.",
-        zoomHint: "Agrandir la capture",
+          "Parcourez les principaux écrans d'AZEE Management tels qu'ils s'affichent au quotidien.",
+        zoomHint: "Agrandir",
         closeModal: "Fermer l'aperçu",
-        items: {
+        tabs: {
           dashboard: {
-            kicker: "VUE D'ENSEMBLE",
-            title: "Tableau de bord décisionnel",
-            description:
-              "Visualisez en un coup d'œil le chiffre d'affaires facturé, les créances en attente, la valeur du stock CUMP, l'activité par date et les alertes prioritaires.",
-            highlights: [
-              "Sélecteur de date interactif pour auditer l'activité du jour",
-              "Graphiques d'évolution facturation vs encaissements",
-              "Alertes temps réel sur les ruptures, retards et réceptions",
-            ],
+            tabLabel: "Tableau de bord",
+            title: "Tableau de bord",
+            caption:
+              "Indicateurs financiers, valeur du stock, alertes prioritaires et activité par date.",
             imageAlt: "Capture réelle du tableau de bord AZEE Management",
           },
           stocks: {
-            kicker: "CATALOGUE & LOTS",
-            title: "Gestion des stocks & import Excel",
-            description:
-              "Pilotez vos références, seuils d'alerte, lots et valorisation unitaire avec importation en masse par fichier Excel et contrôle des doublons.",
-            highlights: [
-              "Fiches articles détaillées avec historique des mouvements",
-              "Modèle Excel AZEE téléchargeable avec validation avant import",
-              "Suivi des lots et dates de péremption",
-            ],
-            imageAlt: "Capture réelle du module Stocks et Produits d'AZEE",
+            tabLabel: "Gestion des stocks",
+            title: "Stocks & Produits",
+            caption:
+              "Catalogue articles, seuils d'alerte, suivi des lots et import en masse par Excel.",
+            imageAlt: "Capture réelle du module Stocks & Produits AZEE",
           },
           warehouses: {
-            kicker: "INFRASTRUCTURE",
-            title: "Gestion des entrepôts & zones",
-            description:
-              "Suivez le taux d'occupation de chaque dépôt, son statut opérationnel et la répartition interne par zone logistique.",
-            highlights: [
-              "Zones stockage, réception, quarantaine, transit et endommagé",
-              "Calcul automatique de l'occupation par capacité",
-              "Affectation des responsables et fiches sites complètes",
-            ],
-            imageAlt: "Capture réelle du module Entrepôts et Zones d'AZEE",
+            tabLabel: "Opérations d'entrepôt",
+            title: "Entrepôts & Zones",
+            caption:
+              "Pilotage multi-dépôts, taux d'occupation et organisation par zones logistiques.",
+            imageAlt: "Capture réelle du module Entrepôts & Zones AZEE",
           },
-          movements: {
-            kicker: "TRAÇABILITÉ",
-            title: "Mouvements de stock immuables",
-            description:
-              "Chaque entrée, sortie, transfert ou ajustement génère une écriture horodatée, numérotée et rattachée à son opérateur et document source.",
-            highlights: [
-              "Séquences normalisées ENT-, SOR-, TRF- et AJU-",
-              "Suivi par lot, zone et entrepôt source / destination",
-              "Ajustement correctif sans jamais altérer l'historique",
-            ],
-            imageAlt: "Capture réelle du journal des mouvements AZEE",
-          },
-          inventories: {
-            kicker: "CONTRÔLE PHYSIQUE",
-            title: "Inventaires & rapprochement d'écarts",
-            description:
-              "Planifiez vos comptages par entrepôt ou zone, enregistrez les quantités physiques et mesurez instantanément l'impact financier des écarts.",
-            highlights: [
-              "Sessions INV- avec progression ligne par ligne",
-              "Comparaison stock théorique vs stock compté",
-              "Valorisation immédiate des écarts en FCFA",
-            ],
-            imageAlt: "Capture réelle du module Inventaires AZEE",
-          },
-          invoicing: {
-            kicker: "COMMERCIAL & TRÉSORERIE",
-            title: "Facturation professionnelle & encaissements",
-            description:
-              "Émettez des factures à l'en-tête et aux identifiants légaux de votre entreprise, générez le PDF client et suivez chaque règlement.",
-            highlights: [
-              "Identité vendeur multi-tenant et mentions légales (NINEA / RCCM)",
-              "Export PDF fidèle et partage direct via WhatsApp",
-              "Suivi des paiements partiels, espèces COD et Mobile Money",
-            ],
-            imageAlt: "Capture réelle du module Facturation AZEE",
+          movementsInvoicing: {
+            tabLabel: "Mouvements & Facturation",
+            title: "Mouvements & Facturation",
+            caption:
+              "Registre immuable des mouvements de stock et factures commerciales prêtes en PDF.",
+            movementsLabel: "Mouvements",
+            invoicesLabel: "Facturation",
+            movementsAlt: "Capture réelle du journal des mouvements AZEE",
+            invoicesAlt: "Capture réelle du module Facturation AZEE",
           },
         },
       },
-      sectors: {
-        kicker: "SOLUTIONS MÉTIER",
-        title: "Adapté aux réalités opérationnelles de votre secteur",
-        subtitle:
-          "Une architecture flexible qui s'ajuste aux flux des PME commerciales, réseaux de distribution et sites techniques.",
+      benefits: {
+        kicker: "LES BÉNÉFICES",
+        title: "Une gestion plus lisible, à chaque étape.",
         items: {
-          industry: {
-            title: "Industrie et maintenance",
+          visibility: {
+            title: "Visibilité",
             description:
-              "Suivez vos matières premières, équipements critiques et sorties d'atelier par entrepôt ou zone technique.",
-            focus: "Seuils critiques · Lots · Contrôle qualité",
+              "Gardez une vision claire de vos stocks et de vos activités.",
           },
-          commerce: {
-            title: "Commerce et distribution",
+          control: {
+            title: "Maîtrise",
             description:
-              "Centralisez commandes clients, facturation en FCFA, crédits accordés et encaissements multi-canaux.",
-            focus: "Facturation · Encours clients · Tarifs CUMP",
+              "Contrôlez vos opérations et vos mouvements.",
           },
-          logistics: {
-            title: "Logistique et entreposage",
+          traceability: {
+            title: "Traçabilité",
             description:
-              "Pilotez la capacité de vos dépôts, les transferts inter-sites, les tournées de livraison et les retours.",
-            focus: "Multi-entrepôts · Tournées · Preuves COD",
+              "Suivez les opérations enregistrées.",
           },
-          spareParts: {
-            title: "Gestion des pièces détachées",
+          performance: {
+            title: "Performance",
             description:
-              "Retrouvez instantanément chaque référence par SKU, emplacement exact en rayon ou numéro de lot.",
-            focus: "Références SKU · Emplacements · Inventaires",
-          },
-          services: {
-            title: "Entreprises de services",
-            description:
-              "Facturez vos prestations et fournitures avec votre propre identité commerciale et suivez vos règlements.",
-            focus: "Devis & Factures PDF · WhatsApp · Rapports",
+              "Optimisez votre organisation et vos processus.",
           },
         },
       },
-      pricing: {
-        kicker: "TARIFICATION",
-        title: "Une structure pensée pour évoluer avec votre organisation",
-        subtitle:
-          "Nos grilles tarifaires officielles sont en cours de finalisation. Contactez notre équipe pour une présentation adaptée à votre volume d'entrepôts et de flux.",
-        noticeBadge: "Grille tarifaire en préparation · Sur devis",
-        noticeText:
-          "Aucun tarif ni quota arbitraire n'est publié avant la validation finale des formules commerciales. Vous pouvez déjà créer votre espace et tester la plateforme.",
-        ctaLabel: "Demander une présentation",
-        startLabel: "Créer un espace",
-        plans: {
-          essential: {
-            name: "Essentiel",
-            badge: "PME & Commerce",
-            description:
-              "Pour structurer le catalogue produits, les mouvements quotidiens et la facturation PDF d'un premier site.",
-            priceLabel: "Sur devis",
-            highlights: [
-              "Catalogue articles, seuils et import Excel",
-              "Facturation FCFA, PDF et partage WhatsApp",
-              "Journal immuable des mouvements",
-              "Interface bilingue FR / EN et thème clair / sombre",
-            ],
-          },
-          growth: {
-            name: "Croissance",
-            badge: "Distribution & Négoce",
-            description:
-              "Pour les entreprises gérant plusieurs dépôts, le cycle complet achats/réceptions et les livraisons clients.",
-            priceLabel: "Sur devis",
-            highlights: [
-              "Gestion multi-entrepôts et zones logistiques",
-              "Achats (ACH-), réceptions (BL-) et contrôle qualité",
-              "Commandes, tournées, livreurs et encaissements COD",
-              "Inventaires physiques et rapports d'export Excel / CSV",
-            ],
-          },
-          enterprise: {
-            name: "Organisation",
-            badge: "Multi-sites & Sur mesure",
-            description:
-              "Pour les structures déployant AZEE sur plusieurs entités ou réseaux nécessitant un accompagnement dédié.",
-            priceLabel: "Sur devis",
-            highlights: [
-              "Isolation multi-tenant sécurisée par RLS Supabase",
-              "Paramétrage fiscal et séquences documentaires dédiées",
-              "Accompagnement à la reprise des catalogues",
-              "Évolution progressive avec les prochains modules (Analytique)",
-            ],
-          },
-        },
-      },
-      faq: {
-        kicker: "QUESTIONS FRÉQUENTES",
-        title: "Tout savoir avant de démarrer avec AZEE Management",
-        subtitle:
-          "Des réponses claires et transparentes sur les capacités réelles de la plateforme.",
-        items: {
-          q1: {
-            question: "Qu'est-ce qu'AZEE Management ?",
-            answer:
-              "AZEE Management est une plateforme SaaS de gestion des stocks, entrepôts, achats, commandes, livraisons et facturation conçue pour centraliser les opérations des entreprises dans une interface unique.",
-          },
-          q2: {
-            question: "À quels types d'entreprises s'adresse AZEE ?",
-            answer:
-              "AZEE s'adresse aux PME, grossistes, distributeurs, entreprises industrielles, acteurs logistiques, gestionnaires de pièces détachées et sociétés de services souhaitant fiabiliser leurs stocks et leur facturation.",
-          },
-          q3: {
-            question: "Peut-on gérer plusieurs entrepôts ?",
-            answer:
-              "Oui. Le module Entrepôts & Zones permet de gérer plusieurs sites, de définir leurs capacités, leur statut (opérationnel, maintenance, fermé) et leurs zones internes (stockage, réception, quarantaine, transit), avec transferts TRF- entre entrepôts.",
-          },
-          q4: {
-            question: "Peut-on gérer plusieurs utilisateurs ?",
-            answer:
-              "L'architecture de données et la sécurité multi-entreprise prévoient la gestion des membres et des rôles par organisation. L'interface dédiée « Utilisateurs & Rôles » dans le menu Gestion est indiquée comme fonctionnalité à venir (Bientôt).",
-          },
-          q5: {
-            question: "Comment accéder à AZEE ?",
-            answer:
-              "AZEE est une application web accessible depuis navigateur sur ordinateur, tablette et smartphone. Vous pouvez créer votre espace entreprise ou vous connecter directement depuis le bouton Connexion.",
-          },
-          q6: {
-            question: "Comment fonctionne l'abonnement ?",
-            answer:
-              "Les formules d'abonnement et tarifs définitifs sont en cours de finalisation et proposés sur devis selon la taille de votre organisation. Vous pouvez créer un espace dès maintenant ou nous contacter pour un accompagnement.",
-          },
-          q7: {
-            question: "AZEE est-il disponible en français et en anglais ?",
-            answer:
-              "Oui. L'intégralité de la landing page et de l'application est traduite en français et en anglais avec un sélecteur instantané FR / EN, ainsi qu'un mode clair et un mode sombre.",
-          },
-          q8: {
-            question: "Comment sont protégées les données ?",
-            answer:
-              "L'application s'appuie sur Supabase avec authentification sécurisée, séparation stricte des données par organisation via Row-Level Security (RLS) et journalisation immuable des mouvements de stock.",
-          },
-        },
-      },
-      finalCta: {
-        kicker: "DÉMARRER DÈS AUJOURD'HUI",
-        title: "Votre gestion mérite une meilleure visibilité.",
-        subtitle:
-          "Centralisez vos opérations et prenez le contrôle de votre activité avec AZEE Management.",
-        primaryBtn: "Créer mon espace AZEE",
-        secondaryBtn: "Se connecter",
-        contactTitle: "Demander une démonstration ou un devis",
-        contactSubtitle:
-          "Décrivez brièvement vos besoins (nombre d'entrepôts, volume d'articles, facturation) pour préparer votre déploiement.",
-        nameLabel: "Nom complet",
-        namePlaceholder: "Votre nom et prénom",
-        companyLabel: "Entreprise",
-        companyPlaceholder: "Nom de votre entreprise",
-        emailLabel: "E-mail professionnel",
-        emailPlaceholder: "nom@entreprise.com",
-        messageLabel: "Votre besoin",
-        messagePlaceholder: "Ex. : gestion de 2 entrepôts, facturation FCFA et suivi des livraisons...",
-        submitBtn: "Préparer ma demande",
-        submittedTitle: "Demande enregistrée localement",
-        submittedText:
-          "Merci ! Aucun serveur d'e-mail marketing n'étant raccordé pour le moment, vous pouvez directement créer votre compte sur AZEE ou réinitialiser ce formulaire.",
-        resetBtn: "Nouvelle demande",
+      cta: {
+        title: "Prenez le contrôle de votre gestion.",
+        description:
+          "Découvrez AZEE Management et donnez une nouvelle dimension à vos opérations.",
+        primaryBtn: "Commencer avec AZEE",
+        dashboardBtn: "Accéder au tableau de bord",
       },
       footer: {
-        description:
-          "Plateforme SaaS unifiée de gestion de stocks multi-entrepôts, achats, logistique et facturation professionnelle.",
-        navTitle: "Navigation",
-        modulesTitle: "Modules",
-        legalTitle: "Informations légales",
-        legalLinks: {
+        tagline: "Gestion des stocks, entrepôts et facturation.",
+        links: {
+          features: "Fonctionnalités",
+          showcase: "En action",
+          benefits: "Bénéfices",
+          signIn: "Connexion",
+          contact: "Contact",
           legalNotice: "Mentions légales",
-          privacy: "Politique de confidentialité",
-          terms: "Conditions générales",
+          privacy: "Confidentialité",
         },
         rightsReserved: "Tous droits réservés.",
       },
@@ -1999,11 +1808,11 @@ export const DICTIONARIES = {
         lastUpdated: "Dernière mise à jour : Décembre 2026",
         legalNotice: {
           title: "Mentions légales",
-          subtitle: "Informations relatives à l'éditeur de la plateforme AZEE Management.",
+          subtitle: "Informations relatives à l'éditeur d'AZEE Management.",
           sections: [
             {
-              heading: "Éditeur de la plateforme",
-              body: "AZEE Management est une solution logicielle SaaS dédiée à la gestion des stocks, de la logistique multi-entrepôts et de la facturation commerciale des entreprises.",
+              heading: "Éditeur du logiciel",
+              body: "AZEE Management est une solution logicielle dédiée à la gestion des stocks, de la logistique multi-entrepôts et de la facturation commerciale des entreprises.",
             },
             {
               heading: "Hébergement & infrastructure",
@@ -2035,7 +1844,7 @@ export const DICTIONARIES = {
         },
         terms: {
           title: "Conditions générales d'utilisation",
-          subtitle: "Cadre d'utilisation de la plateforme SaaS AZEE Management.",
+          subtitle: "Cadre d'utilisation du logiciel AZEE Management.",
           sections: [
             {
               heading: "Objet du service",
@@ -3704,8 +3513,8 @@ export const DICTIONARIES = {
     landing: {
       header: {
         features: "Features",
-        solutions: "Solutions",
-        pricing: "Pricing",
+        showcase: "In action",
+        benefits: "Benefits",
         contact: "Contact",
         signIn: "Sign in",
         getStarted: "Get started",
@@ -3714,334 +3523,143 @@ export const DICTIONARIES = {
         closeMenu: "Close menu",
       },
       hero: {
-        kicker: "SAAS PLATFORM · INVENTORY & INVOICING",
-        title: "Control your inventory. Master your operations. Accelerate your growth.",
+        title: "Your stock. Your operations. Your control.",
         subtitle:
-          "AZEE Management unifies stock control, multi-warehouse operations, purchasing, orders, and invoicing in a single platform.",
-        primaryCta: "Explore AZEE",
+          "Centralize your workflows, master your inventory, and steer your business with greater visibility.",
+        primaryCta: "Discover AZEE",
         secondaryCta: "Sign in",
         dashboardCta: "Go to Dashboard",
-        badges: {
-          multiWarehouse: "Multi-warehouse & zones",
-          cump: "Weighted average cost (OHADA)",
-          pdfWhatsapp: "PDF invoices & WhatsApp sharing",
-          bilingual: "EN / FR · Light & Dark modes",
-        },
-        previewCaption: "Live view of the AZEE Management dashboard",
+        previewAlt: "Real screenshot of the AZEE Management dashboard",
         darkLabel: "Dark",
         lightLabel: "Light",
       },
       features: {
-        kicker: "OPERATIONAL MODULES",
-        title: "One unified suite for your entire supply and billing chain",
+        kicker: "FEATURES",
+        title: "Every core operation, unified in one workspace.",
         subtitle:
-          "Every module is engineered to prevent stockouts, make physical counts reliable, and speed up customer collections.",
-        soonBadge: "Soon",
+          "Seven integrated modules built to run your daily inventory and commercial operations.",
         items: {
           stocks: {
             title: "Inventory & Products",
             description:
-              "Product catalog, categories, alert thresholds, batch expiry tracking, and bulk Excel catalog import.",
-            tag: "Catalog & Batches",
+              "Manage your catalog, alert thresholds, batches, and bulk Excel imports.",
           },
           procurement: {
             title: "Procurement & Receipts",
             description:
-              "Purchase orders (ACH-), delivery notes (BL-), and quality inspection before stock becomes available.",
-            tag: "ACH- & BL-",
+              "Track purchase orders, goods receipts, and incoming quality checks.",
           },
           warehouses: {
             title: "Warehouses & Zones",
             description:
-              "Multi-site control, capacity utilization, operational status, and storage, receiving, quarantine, or transit zones.",
-            tag: "Multi-site",
+              "Monitor capacity utilization and storage zones across every site.",
           },
           movements: {
             title: "Movements & Transfers",
             description:
-              "Immutable ledger of inbound (ENT-), outbound (SOR-), inter-warehouse transfers (TRF-), and adjustments (AJU-).",
-            tag: "Immutable ledger",
+              "Record inbound, outbound, transfers, and adjustments in a traceable ledger.",
           },
           inventories: {
             title: "Stocktaking & Counts",
             description:
-              "Physical stocktake sessions (INV-), counted quantity entry, automatic variance calculation, and sign-off.",
-            tag: "Counts & Variances",
+              "Run physical stocktakes and reconcile inventory variances immediately.",
           },
           orders: {
             title: "Orders",
             description:
-              "Customer orders (CMD-), delivery tracking (LIV-), route dispatch, drivers, COD collection, and returns (RET-).",
-            tag: "CMD- & Shipping",
+              "Fulfill customer orders and track dispatches through final delivery.",
           },
           invoicing: {
             title: "Invoicing",
             description:
-              "Commercial invoices in FCFA (FAC-), partial or Mobile Money payments (PAY-), branded PDF generation, and WhatsApp sharing.",
-            tag: "FAC- & PDF",
-          },
-          analytics: {
-            title: "Analytics",
-            description:
-              "Advanced analytical dashboards, replenishment forecasting, and multi-period stock turnover insights.",
-            tag: "Roadmap",
+              "Issue branded PDF invoices and track every customer payment.",
           },
         },
       },
       showcase: {
-        kicker: "AZEE IN ACTION",
-        title: "Interfaces built for speed and precision on the ground",
+        kicker: "THE SOFTWARE IN ACTION",
+        title: "A clear interface built for fast decisions.",
         subtitle:
-          "Every screen follows one consistent high-contrast design language, crafted for rapid decisions on desktop and mobile.",
-        zoomHint: "Expand screenshot",
+          "Explore the core screens of AZEE Management as your teams use them every day.",
+        zoomHint: "Expand",
         closeModal: "Close preview",
-        items: {
+        tabs: {
           dashboard: {
-            kicker: "OVERVIEW",
-            title: "Executive Operations Dashboard",
-            description:
-              "Monitor billed revenue, pending receivables, weighted stock valuation, daily activity by date, and priority operational alerts.",
-            highlights: [
-              "Interactive date picker to audit any day's activity",
-              "Billing vs. collections trend visualization",
-              "Live alerts for low stock, overdue invoices, and pending QC",
-            ],
+            tabLabel: "Dashboard",
+            title: "Dashboard",
+            caption:
+              "Financial KPIs, stock valuation, priority alerts, and daily activity by date.",
             imageAlt: "Real screenshot of the AZEE Management dashboard",
           },
           stocks: {
-            kicker: "CATALOG & BATCHES",
-            title: "Inventory Control & Excel Import",
-            description:
-              "Manage SKUs, alert thresholds, batch numbers, and unit valuation with bulk Excel import and duplicate protection.",
-            highlights: [
-              "Detailed item drawer with full movement history",
-              "Downloadable AZEE Excel template with pre-import validation",
-              "Batch tracking with expiration monitoring",
-            ],
+            tabLabel: "Inventory control",
+            title: "Inventory & Products",
+            caption:
+              "Product catalog, alert thresholds, batch tracking, and bulk Excel import.",
             imageAlt: "Real screenshot of the AZEE Inventory & Products module",
           },
           warehouses: {
-            kicker: "INFRASTRUCTURE",
-            title: "Warehouses & Storage Zones",
-            description:
-              "Track occupancy rates across sites, operational status, and granular internal zone allocation.",
-            highlights: [
-              "Storage, receiving, quarantine, transit, and damaged zones",
-              "Automatic occupancy computation by capacity",
-              "Complete site metadata and assigned managers",
-            ],
+            tabLabel: "Warehouse operations",
+            title: "Warehouses & Zones",
+            caption:
+              "Multi-site control, occupancy rates, and structured logistics zones.",
             imageAlt: "Real screenshot of the AZEE Warehouses & Zones module",
           },
-          movements: {
-            kicker: "TRACEABILITY",
-            title: "Immutable Stock Movement Ledger",
-            description:
-              "Every inbound receipt, dispatch, transfer, or adjustment writes a timestamped, numbered entry linked to its operator and source document.",
-            highlights: [
-              "Standardized sequences: ENT-, SOR-, TRF-, and AJU-",
-              "Tracked by batch, zone, source and destination warehouse",
-              "Corrective adjustments without altering past entries",
-            ],
-            imageAlt: "Real screenshot of the AZEE Stock Movements ledger",
-          },
-          inventories: {
-            kicker: "PHYSICAL CONTROL",
-            title: "Stocktaking & Variance Reconciliation",
-            description:
-              "Schedule physical counts by warehouse or zone, record actual quantities, and measure financial variances immediately.",
-            highlights: [
-              "INV- sessions with line-by-line counting progress",
-              "Theoretical vs. counted quantity comparison",
-              "Instant financial variance valuation",
-            ],
-            imageAlt: "Real screenshot of the AZEE Stocktaking module",
-          },
-          invoicing: {
-            kicker: "SALES & COLLECTIONS",
-            title: "Professional Invoicing & Payments",
-            description:
-              "Issue invoices displaying your company's own brand and legal tax IDs, export clean PDFs, and track every payment.",
-            highlights: [
-              "Multi-tenant seller identity and tax details (NINEA / RCCM)",
-              "Clean PDF generation and instant WhatsApp sharing",
-              "Partial payments, COD cash, and Mobile Money tracking",
-            ],
-            imageAlt: "Real screenshot of the AZEE Invoicing module",
+          movementsInvoicing: {
+            tabLabel: "Movements & Invoicing",
+            title: "Movements & Invoicing",
+            caption:
+              "Immutable stock movement ledger and branded commercial PDF invoices.",
+            movementsLabel: "Movements",
+            invoicesLabel: "Invoicing",
+            movementsAlt: "Real screenshot of the AZEE Stock Movements ledger",
+            invoicesAlt: "Real screenshot of the AZEE Invoicing module",
           },
         },
       },
-      sectors: {
-        kicker: "INDUSTRY SOLUTIONS",
-        title: "Tailored to the real operational flows of your industry",
-        subtitle:
-          "A flexible architecture designed around commercial SMEs, distribution networks, and technical facilities.",
+      benefits: {
+        kicker: "KEY BENEFITS",
+        title: "Clearer operations at every step.",
         items: {
-          industry: {
-            title: "Manufacturing & Maintenance",
+          visibility: {
+            title: "Visibility",
             description:
-              "Track raw materials, critical equipment, and workshop dispatches across plants and technical depots.",
-            focus: "Critical thresholds · Batches · QC inspection",
+              "Keep a clear view of your stock levels and business activity.",
           },
-          commerce: {
-            title: "Wholesale & Distribution",
+          control: {
+            title: "Control",
             description:
-              "Unify customer orders, commercial invoicing, credit limits, and multi-channel payment collections.",
-            focus: "Invoicing · Credit control · Weighted cost",
+              "Stay in command of your operations and stock movements.",
           },
-          logistics: {
-            title: "Logistics & Warehousing",
+          traceability: {
+            title: "Traceability",
             description:
-              "Control warehouse occupancy, inter-site transfers, delivery routes, driver reconciliation, and returns.",
-            focus: "Multi-warehouse · Routes · COD proofs",
+              "Track every recorded operation across your organization.",
           },
-          spareParts: {
-            title: "Spare Parts Management",
+          performance: {
+            title: "Performance",
             description:
-              "Locate every part immediately by SKU, exact aisle/rack location, or batch reference.",
-            focus: "SKU search · Bin locations · Stocktakes",
-          },
-          services: {
-            title: "Service Businesses",
-            description:
-              "Bill services and materials under your own commercial identity and stay on top of receivables.",
-            focus: "Branded PDF invoices · WhatsApp · Reports",
+              "Optimize your organization and streamline your processes.",
           },
         },
       },
-      pricing: {
-        kicker: "PRICING",
-        title: "A structured model designed to scale with your business",
-        subtitle:
-          "Our official commercial plans are being finalized. Contact our team for a tailored walkthrough aligned with your warehouse and transaction volume.",
-        noticeBadge: "Pricing in preparation · Custom quote",
-        noticeText:
-          "No artificial pricing or arbitrary quotas are published prior to final plan confirmation. You can already create a workspace and explore the live platform.",
-        ctaLabel: "Request a walkthrough",
-        startLabel: "Create a workspace",
-        plans: {
-          essential: {
-            name: "Essential",
-            badge: "SMEs & Retail",
-            description:
-              "For structuring product catalogs, daily stock movements, and branded PDF invoicing for a primary site.",
-            priceLabel: "Custom quote",
-            highlights: [
-              "Product catalog, alerts & Excel import",
-              "FCFA invoicing, PDF & WhatsApp sharing",
-              "Immutable stock movement ledger",
-              "Bilingual EN / FR UI with Light & Dark themes",
-            ],
-          },
-          growth: {
-            name: "Growth",
-            badge: "Distribution & Trade",
-            description:
-              "For businesses running multiple warehouses, end-to-end procurement inspection, and customer deliveries.",
-            priceLabel: "Custom quote",
-            highlights: [
-              "Multi-warehouse and zone capacity management",
-              "Purchase orders (ACH-), receipts (BL-) & QC workflow",
-              "Orders, routes, drivers & COD reconciliation",
-              "Physical stocktakes & Excel / CSV financial exports",
-            ],
-          },
-          enterprise: {
-            name: "Organization",
-            badge: "Multi-site & Tailored",
-            description:
-              "For organizations deploying AZEE across multiple entities or networks with dedicated onboarding.",
-            priceLabel: "Custom quote",
-            highlights: [
-              "Strict multi-tenant isolation via Supabase RLS",
-              "Custom tax regime & document numbering sequences",
-              "Catalog onboarding & data migration support",
-              "Continuous access to upcoming modules (Analytics)",
-            ],
-          },
-        },
-      },
-      faq: {
-        kicker: "FREQUENTLY ASKED QUESTIONS",
-        title: "Everything you need to know before starting with AZEE",
-        subtitle:
-          "Clear, transparent answers grounded in the platform's actual capabilities.",
-        items: {
-          q1: {
-            question: "What is AZEE Management?",
-            answer:
-              "AZEE Management is a SaaS platform for inventory control, multi-warehouse operations, purchasing, order fulfillment, and commercial invoicing unified in a single workspace.",
-          },
-          q2: {
-            question: "Which types of businesses is AZEE built for?",
-            answer:
-              "AZEE is built for SMEs, wholesalers, distributors, industrial maintenance teams, logistics operators, spare parts managers, and service businesses seeking tight operational and billing control.",
-          },
-          q3: {
-            question: "Can we manage multiple warehouses?",
-            answer:
-              "Yes. The Warehouses & Zones module supports multiple sites, capacity tracking, operational statuses (operational, maintenance, closed), internal zones (storage, receiving, quarantine, transit), and inter-warehouse TRF- transfers.",
-          },
-          q4: {
-            question: "Can we manage multiple users?",
-            answer:
-              "The database architecture and multi-tenant model support organization memberships and roles. The dedicated 'Users & Roles' administration screen in Management is currently marked as upcoming (Soon).",
-          },
-          q5: {
-            question: "How do we access AZEE?",
-            answer:
-              "AZEE is a responsive web application accessible from any desktop, tablet, or smartphone browser. You can sign in or create your organization workspace directly via the Sign in button.",
-          },
-          q6: {
-            question: "How does the subscription work?",
-            answer:
-              "Commercial plans and official pricing tiers are currently being finalized on a custom quote basis according to your operational scope. You can create a workspace now or reach out via the contact section.",
-          },
-          q7: {
-            question: "Is AZEE available in both French and English?",
-            answer:
-              "Yes. Both this landing page and the entire application support instant switching between French and English, as well as Light and Dark themes.",
-          },
-          q8: {
-            question: "How is our data protected?",
-            answer:
-              "AZEE runs on Supabase with authenticated sessions, strict multi-tenant data isolation enforced at the Postgres level via Row-Level Security (RLS), and an immutable stock movement ledger.",
-          },
-        },
-      },
-      finalCta: {
-        kicker: "GET STARTED TODAY",
-        title: "Your operations deserve clearer visibility.",
-        subtitle:
-          "Centralize your workflows and take full control of your business with AZEE Management.",
-        primaryBtn: "Create my AZEE workspace",
-        secondaryBtn: "Sign in",
-        contactTitle: "Request a walkthrough or quote",
-        contactSubtitle:
-          "Share a brief summary of your operations (warehouses, SKUs, invoicing volume) to prepare your onboarding.",
-        nameLabel: "Full name",
-        namePlaceholder: "Your full name",
-        companyLabel: "Company",
-        companyPlaceholder: "Your company name",
-        emailLabel: "Work email",
-        emailPlaceholder: "name@company.com",
-        messageLabel: "Your requirements",
-        messagePlaceholder: "E.g.: 2 warehouses, FCFA invoicing, delivery tracking...",
-        submitBtn: "Prepare inquiry",
-        submittedTitle: "Inquiry recorded locally",
-        submittedText:
-          "Thank you! Since no external email relay is connected yet, you can create your AZEE workspace right away or reset this form.",
-        resetBtn: "New inquiry",
+      cta: {
+        title: "Take control of your operations.",
+        description:
+          "Discover AZEE Management and bring a new level of clarity to your workflows.",
+        primaryBtn: "Get started with AZEE",
+        dashboardBtn: "Go to Dashboard",
       },
       footer: {
-        description:
-          "Unified SaaS platform for multi-warehouse inventory control, procurement, logistics, and commercial invoicing.",
-        navTitle: "Navigation",
-        modulesTitle: "Modules",
-        legalTitle: "Legal",
-        legalLinks: {
+        tagline: "Inventory, warehouse, and invoicing management.",
+        links: {
+          features: "Features",
+          showcase: "In action",
+          benefits: "Benefits",
+          signIn: "Sign in",
+          contact: "Contact",
           legalNotice: "Legal notice",
-          privacy: "Privacy policy",
-          terms: "Terms of service",
+          privacy: "Privacy",
         },
         rightsReserved: "All rights reserved.",
       },
@@ -4050,11 +3668,11 @@ export const DICTIONARIES = {
         lastUpdated: "Last updated: December 2026",
         legalNotice: {
           title: "Legal Notice",
-          subtitle: "Information regarding the publisher of the AZEE Management platform.",
+          subtitle: "Information regarding the publisher of AZEE Management.",
           sections: [
             {
-              heading: "Platform publisher",
-              body: "AZEE Management is a SaaS software platform dedicated to inventory management, multi-warehouse logistics, and commercial invoicing for businesses.",
+              heading: "Software publisher",
+              body: "AZEE Management is a software solution dedicated to inventory management, multi-warehouse logistics, and commercial invoicing for businesses.",
             },
             {
               heading: "Hosting & infrastructure",
@@ -4086,7 +3704,7 @@ export const DICTIONARIES = {
         },
         terms: {
           title: "Terms of Service",
-          subtitle: "Operating framework for using the AZEE Management SaaS platform.",
+          subtitle: "Operating framework for using AZEE Management.",
           sections: [
             {
               heading: "Service scope",

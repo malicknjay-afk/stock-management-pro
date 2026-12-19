@@ -5,10 +5,8 @@ import { LandingHeader } from "@/components/landing/LandingHeader";
 import { LandingHero } from "@/components/landing/LandingHero";
 import { LandingFeatures } from "@/components/landing/LandingFeatures";
 import { LandingShowcase } from "@/components/landing/LandingShowcase";
-import { LandingSectors } from "@/components/landing/LandingSectors";
-import { LandingPricing } from "@/components/landing/LandingPricing";
-import { LandingFaq } from "@/components/landing/LandingFaq";
-import { LandingFinalCta } from "@/components/landing/LandingFinalCta";
+import { LandingBenefits } from "@/components/landing/LandingBenefits";
+import { LandingCta } from "@/components/landing/LandingCta";
 import { LandingFooter } from "@/components/landing/LandingFooter";
 
 export function LandingView() {
@@ -19,10 +17,8 @@ export function LandingView() {
         <LandingHero />
         <LandingFeatures />
         <LandingShowcase />
-        <LandingSectors />
-        <LandingPricing />
-        <LandingFaq />
-        <LandingFinalCta />
+        <LandingBenefits />
+        <LandingCta />
       </main>
       <LandingFooter />
     </div>
